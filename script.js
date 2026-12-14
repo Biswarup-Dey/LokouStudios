@@ -270,7 +270,7 @@
   // Manifest-backed featured-work carousel (avoids GitHub folder API rate limits).
   const carouselStage = document.getElementById("carousel-stage");
   if (carouselStage) {
-    const manifestUrl = "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/manifest.json";
+    const manifestUrl = "https://raw.githubusercontent.com/Biswarup-Dey/LokouStudios/main/assets/showcase/manifest.json";
     const title = document.getElementById("carousel-title");
     const description = document.getElementById("carousel-description");
     const projectLink = document.getElementById("carousel-project-link");
