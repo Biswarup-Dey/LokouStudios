@@ -304,29 +304,18 @@
       if (previousImage) previousImage.classList.add("is-leaving");
       if (previousShade) previousShade.classList.add("is-leaving");
 
-      let img;
-      if (project.image) {
-        img = document.createElement("img");
-        img.className = "carousel-image is-entering";
-        img.src = project.image;
-        img.alt = project.title;
-        img.fetchPriority = "high";
-        img.decoding = "async";
-        img.onerror = () => {
-          img.remove();
-          if (!carouselStage.querySelector(".carousel-image,.carousel-placeholder")) {
-            carouselStage.innerHTML = '<div class="carousel-loading">IMAGE COULD NOT LOAD<span>CHECK THE IMAGE PATH IN THE SHOWCASE MANIFEST</span></div>';
-          }
-        };
-      } else {
-        img = document.createElement("div");
-        img.className = "carousel-placeholder is-entering";
-        const symbol = document.createElement("span");
-        symbol.textContent = "♜";
-        const label = document.createElement("small");
-        label.textContent = "SCREENSHOT COMING SOON";
-        img.append(symbol, label);
-      }
+      const img = document.createElement("img");
+      img.className = "carousel-image is-entering";
+      img.src = project.image;
+      img.alt = project.title;
+      img.fetchPriority = "high";
+      img.decoding = "async";
+      img.onerror = () => {
+        img.remove();
+        if (!carouselStage.querySelector(".carousel-image")) {
+          carouselStage.innerHTML = '<div class="carousel-loading">IMAGE COULD NOT LOAD<span>CHECK THE IMAGE PATH IN THE SHOWCASE MANIFEST</span></div>';
+        }
+      };
 
       const overlay = document.createElement("div");
       overlay.className = "carousel-image-shade is-entering";
@@ -372,7 +361,7 @@
     fetch(manifestUrl + "?v=20261227", { cache: "no-store" })
       .then(response => { if (!response.ok) throw new Error("Showcase manifest unavailable"); return response.json(); })
       .then(data => {
-        slides = Array.isArray(data.projects) ? data.projects.filter(project => project.title) : [];
+        slides = Array.isArray(data.projects) ? data.projects.filter(project => project.image && project.title) : [];
         if (!slides.length) throw new Error("No showcase projects configured");
         slides.forEach((project, index) => {
           const button = document.createElement("button");
@@ -380,16 +369,13 @@
           button.className = "carousel-thumb";
           button.setAttribute("aria-label", "Show " + project.title);
           button.setAttribute("aria-pressed", "false");
-          if (project.image) {
-            const thumb = document.createElement("img");
-            thumb.src = project.image;
-            thumb.alt = "";
-            thumb.loading = "lazy";
-            button.append(thumb);
-          }
+          const thumb = document.createElement("img");
+          thumb.src = project.image;
+          thumb.alt = "";
+          thumb.loading = "lazy";
           const caption = document.createElement("span");
           caption.textContent = project.title;
-          button.append(caption);
+          button.append(thumb, caption);
           button.addEventListener("click", () => { active = index; render(); startProgress(); });
           thumbs.append(button);
         });
