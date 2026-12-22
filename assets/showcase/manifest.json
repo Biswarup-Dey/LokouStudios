@@ -1,6 +1,13 @@
 {
   "projects": [
     {
+      "title": "TheRook",
+      "description": "A chess playground with Stockfish-powered analysis, move reviews and a healthy amount of blunder roasting. Play the engine or analyse your games.",
+      "image": "",
+      "url": "https://biswarup-dey.github.io/TheRook/",
+      "status": "Live"
+    },
+    {
       "title": "Biswarup Dey — Personal Portfolio",
       "description": "A personal portfolio introducing Biswarup, his interests in physics and astronomy, and his creative and technology work.",
       "image": "assets/showcase/biswarup-portfolio.png",
