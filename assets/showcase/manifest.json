@@ -24,7 +24,7 @@
     {
       "title": "TheRook",
       "description": "A chess playground with Stockfish-powered analysis, move reviews and a healthy amount of blunder roasting. Play the engine or analyse your games.",
-      "image": "assets/showcase/therook.png",
+      "image": "https://raw.githubusercontent.com/Biswarup-Dey/LokouStudios/main/assets/showcase/therook.png",
       "url": "https://biswarup-dey.github.io/TheRook/",
       "status": "Live"
     }
