@@ -100,7 +100,7 @@
 
   // Animate each project bar and its percentage together when the card enters view.
   const progressCards = document.querySelectorAll(".project-card");
-  const reduceProgressMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceProgressMotion = false;
 
   const animateProgressCard = card => {
     const bar = card.querySelector(".progress-track [data-progress]");
@@ -171,7 +171,7 @@
   // Subtle pointer parallax for the LOKOU emblem.
   const universe = document.getElementById("universe-stage");
   const emblem = document.getElementById("emblem-system");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = false;
   if (universe && emblem && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     universe.addEventListener("pointermove", event => {
       const bounds = universe.getBoundingClientRect();
@@ -243,7 +243,7 @@
 
   // Morse-code signal: the words "things being" pulse LOKOU in standard timing.
   const morseWord = document.getElementById("morse-word");
-  if (morseWord && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (morseWord) {
     const code = [".-..", "---", "-.-", "---", "..-"];
     const unit = 180;
     const sequence = [];
